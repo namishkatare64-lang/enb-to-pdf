@@ -62,11 +62,21 @@
     <div id="preview"></div>
 
     <footer>
-      100% Private — your notes never leave your device. Built for students tired of blurry smartboard thumbnails.
+      100% client-side — your notes never leave your device ·
+      <span onclick="copyUpi(this)" style="color: #94a3b8; text-decoration: underline; cursor: pointer;">Buy me a chai</span>
     </footer>
   </div>
 
   <script>
+    const UPI_ID = 'namish6@fam';
+
+    function copyUpi(el) {
+      if (navigator.clipboard && navigator.clipboard.writeText) {
+        navigator.clipboard.writeText(UPI_ID);
+      }
+      el.textContent = 'Copied UPI: ' + UPI_ID;
+    }
+
     const SVG_NS = ['http:', '', 'www.w3.org', '2000', 'svg'].join('/');
     const dropzone = document.getElementById('dropzone');
     const fileInput = document.getElementById('fileInput');
